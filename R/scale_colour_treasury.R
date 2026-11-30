@@ -1,0 +1,9 @@
+#' @rdname scale_colour_nsw
+#' @export
+scale_fill_treasury <- function(variant = 'treasury', tone = 'normal', discrete = TRUE, ...) {
+  if (discrete) {
+    ggplot2::discrete_scale("colour", "treasury", pal_nsw(variant = variant, tone = tone, ...), ...)
+  } else {
+    ggplot2::scale_colour_gradientn(colours = pal_nsw(variant = variant, tone = tone, ...)(100), ...)
+  }
+}

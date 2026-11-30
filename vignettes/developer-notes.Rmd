@@ -57,6 +57,8 @@ display_pal_nsw()
 
 ```{r}
 col_nsw(variant = 'base', tone = 'normal')
+col_nsw(variant = 'base', tone = 'light')
+col_nsw(variant = 'base', hue = 'blues')
 col_nsw(variant = 'aboriginal', tone = 'normal')
 ```
 
@@ -67,6 +69,7 @@ You must distinguish between **palette** and **variant** - TODO!
 ```{r}
 # pal_nsw -> get(palette, envir = nsw_named_palettes)
 
+pal_nsw("default")(4)
 pal_nsw(palette = 'core')(2) # same as nsw_named_palettes$core
 pal_nsw(variant = 'base', tone = 'normal')(10) # same as col_nsw(variant = 'base', tone = 'normal')
 ```

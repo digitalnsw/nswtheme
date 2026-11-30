@@ -11,9 +11,9 @@ nsw_colours
 define_colour_theme(name, parent, colours)
 
 col_nsw(
+  variant = getOption("nswtheme.colour_theme", default = "base"),
   hue,
   tone,
-  variant = getOption("nswtheme.colour_theme", default = "base"),
   byrow = FALSE
 )
 }
@@ -24,12 +24,12 @@ col_nsw(
 
 \item{colours}{character vector of colour column names.}
 
+\item{variant}{name of palette variant.
+Available options are: base, aboriginal, corporate, treasury.}
+
 \item{hue}{name or index of the hue - see below.}
 
 \item{tone}{name or index of the tone - see below.}
-
-\item{variant}{name of palette variant.
-Available options are: base, aboriginal, corporate, treasury.}
 
 \item{byrow}{vary \code{tone} faster than \code{hue} if \code{TRUE}.}
 }

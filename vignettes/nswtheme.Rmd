@@ -3,8 +3,10 @@ title: "nswtheme"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{nswtheme}
-  %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
+  %\VignetteEngine{knitr::rmarkdown}
+editor_options: 
+  chunk_output_type: console
 ---
 
 ```{r, include = FALSE}
@@ -29,15 +31,15 @@ Recommendations:
 <details><summary>Show font import code for HTML documents.</summary>
   Either add this to `<head>`:
 
-  ```html
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  ```
+ ```html
+ <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+ ```
 
   or add this to your CSS:
 
-  ```css
-  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap');
-  ```
+```css
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+```
 </details>
 
 
@@ -77,6 +79,7 @@ scale_colour_discrete(palette = pal_nsw(hue = c("blue", "red"), tone = 1:2))
 ```
 
 or `scale_fill_discrete()` to set the fill scale.
+
 In case you need a continuous scale, ggplot will automatically interpolate the colours:
 
 ```R
@@ -115,7 +118,9 @@ options(nswtheme.cvd = TRUE)
 
 ### Colour themes
 
-Colour palettes in nswtheme allow a variant to be specified, including the default `variant = "base"` and the Aboriginal palette `variant = "aboriginal"`.
+Colour palettes in nswtheme allow a variant to be specified, including the 
+default `variant = "base"` and the Aboriginal palette `variant = "aboriginal"`
+.
 See `pal_nsw()` for details.
 
 ## NSW Government logo

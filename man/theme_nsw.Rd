@@ -14,7 +14,7 @@ theme_nsw(
   paper = "white",
   geom_ink = "blue_01",
   accent = "blue_02",
-  variant = getOption("nswtheme.colour_theme", default = "base"),
+  palette = getOption("nswtheme.colour_theme", default = "default"),
   show_grid_lines = TRUE,
   void = FALSE
 )
@@ -36,9 +36,6 @@ legend titles, the plot title and tag text.}
 
 \item{geom_ink}{default ink colour used by geoms for points, lines and fills.}
 
-\item{variant}{name of palette variant.
-Available options are: base, aboriginal, corporate, treasury.}
-
 \item{show_grid_lines}{whether to show grid lines.
 If \code{FALSE}, all grid lines are removed but the axis text is retained.
 Ignored when \code{void} is \code{TRUE}.}
@@ -46,6 +43,9 @@ Ignored when \code{void} is \code{TRUE}.}
 \item{void}{whether to hide grid lines and axes.
 If \code{TRUE}, all grid lines and axes are removed. This is useful when creating
 pie/donut charts.}
+
+\item{variant}{name of palette variant.
+Available options are: base, aboriginal, corporate, treasury.}
 }
 \value{
 ggplot theme specification to add to a plot

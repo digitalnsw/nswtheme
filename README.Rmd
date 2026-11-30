@@ -41,6 +41,8 @@ pak::pak('digitalnsw/nswtheme')
 
 ## Usage
 
+### Themes
+
 In many instances it may be sufficient to set the global theme using `theme_nsw()`
 which will set a default NSW Government theme for `ggplot2` visualisations
 
@@ -56,6 +58,61 @@ ggplot(mpg, aes(x = hwy)) +
 
 ggplot(mpg, aes(x = hwy, fill = factor(cyl))) +
   geom_histogram()
+```
+
+There are various other palettes shipped with the package
+
+ - `"treasury"`
+ - `"aboriginal"`
+
+```{r}
+set_theme(theme_nsw(palette = 'treasury'))
+
+ggplot(mpg, aes(x = hwy)) +
+  geom_histogram()
+
+ggplot(mpg, aes(x = hwy, fill = factor(cyl))) +
+  geom_histogram()
+```
+
+```{r}
+set_theme(theme_nsw(palette = 'aboriginal'))
+
+ggplot(mpg, aes(x = hwy)) +
+  geom_histogram()
+
+ggplot(mpg, aes(x = hwy, fill = factor(cyl))) +
+  geom_histogram()
+```
+
+### ggplot2
+
+TODO - There are various `scale_fill_*` and `scale_colour_*` functions
+
+```{r, echo = F}
+cat(
+  ls("package:nswtheme", pattern = "^scale")
+  , sep = "\n"
+)
+```
+
+```{r}
+set_theme() # unset any theme
+
+df <-
+  data.frame(
+    x = letters[1:4],
+    y = rpois(4, 4)
+  ) 
+
+df |> 
+  ggplot(aes(x = x, y = y)) +
+  geom_col(fill = pal_nsw(variant = 'treasury', tone = 'normal')(1))
+
+df |> 
+  ggplot(aes(x = x, y = y, fill = x)) +
+  geom_col() +
+  scale_fill_treasury()
 ```
 
 More control is available through palette functions such as `pal_waratah()`.
