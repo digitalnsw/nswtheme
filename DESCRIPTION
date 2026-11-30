@@ -27,11 +27,11 @@ License: MIT + file LICENSE
 Copyright: file COPYRIGHTS + file LICENSE
 Encoding: UTF-8
 Depends:
-    R (>= 4.1)
+    R (>= 4.1),
+    ggplot2 (>= 4.0.0)
 Imports:
     cli,
     rlang,
-    ggplot2 (>= 3.5.1),
     ggtext (>= 0.1.2),
     scales (>= 1.4.0),
     systemfonts,
@@ -42,9 +42,11 @@ URL: https://github.com/digitalnsw/nswtheme, https://digitalnsw.github.io/nswthe
 BugReports: https://github.com/digitalnsw/nswtheme/issues
 Suggests:
     dplyr,
+    flextable,
     forcats,
     gfonts,
     ggiraph,
+    ggpattern,
     reactable (>= 0.4.4),
     knitr,
     legendry,
@@ -65,3 +67,4 @@ Config/Needs/website:
     rmarkdown,
     gdtools,
     gfonts
+LazyData: true
