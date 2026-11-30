@@ -54,6 +54,7 @@ Suggests:
     palmerpenguins,
     pkgload,
     ragg,
+    readxl,
     rmarkdown,
     svglite,
     tidyr,
