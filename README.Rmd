@@ -1,5 +1,7 @@
 ---
 output: github_document
+editor_options: 
+  chunk_output_type: console
 ---
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
@@ -38,7 +40,11 @@ pak::pak('digitalnsw/nswtheme')
 ```
 
 ## Usage
-In many instances it may be sufficient to set the global theme:
+
+### Themes
+
+In many instances it may be sufficient to set the global theme using `theme_nsw()`
+which will set a default NSW Government theme for `ggplot2` visualisations
 
 ```{r}
 library(ggplot2)
@@ -46,9 +52,77 @@ library(nswtheme)
 
 set_theme(theme_nsw())
 
-ggplot(mpg, aes(displ, hwy, colour = class)) +
-  geom_point()
+# default blue + styling
+ggplot(mpg, aes(x = hwy)) +
+  geom_histogram()
+
+ggplot(mpg, aes(x = hwy, fill = factor(cyl))) +
+  geom_histogram()
+```
+
+There are various other palettes shipped with the package
+
+ - `"treasury"`
+ - `"aboriginal"`
+
+```{r}
+set_theme(theme_nsw(palette = 'treasury'))
+
+ggplot(mpg, aes(x = hwy)) +
+  geom_histogram()
+
+ggplot(mpg, aes(x = hwy, fill = factor(cyl))) +
+  geom_histogram()
+```
+
+```{r}
+set_theme(theme_nsw(palette = 'aboriginal'))
+
+ggplot(mpg, aes(x = hwy)) +
+  geom_histogram()
+
+ggplot(mpg, aes(x = hwy, fill = factor(cyl))) +
+  geom_histogram()
+```
+
+### ggplot2
+
+TODO - There are various `scale_fill_*` and `scale_colour_*` functions
+
+```{r, echo = F}
+cat(
+  ls("package:nswtheme", pattern = "^scale")
+  , sep = "\n"
+)
+```
+
+```{r}
+set_theme() # unset any theme
+
+df <-
+  data.frame(
+    x = letters[1:4],
+    y = rpois(4, 4)
+  ) 
+
+df |> 
+  ggplot(aes(x = x, y = y)) +
+  geom_col(fill = pal_nsw(variant = 'treasury', tone = 'normal')(1))
+
+df |> 
+  ggplot(aes(x = x, y = y, fill = x)) +
+  geom_col() +
+  scale_fill_treasury()
 ```
 
 More control is available through palette functions such as `pal_waratah()`.
 See `vignette("nswtheme")` for usage guidelines.
+
+# Notes
+
+Convention A: The modern scales / tidyverse convention (recommended)
+In recent versions of scales (v1.3.0+), the tidyverse standardized on functional prefixes:
+
+  - `scale_*()`: ggplot2 scale layers (scale_colour_nsw(), scale_fill_nsw())
+  - `pal_*()`: Palette generator functions returning a closure (pal_nsw(), pal_waratah(), pal_manual())
+  - `col_*()`: Direct color lookup and manipulation (col_nsw(), col_distinct())
