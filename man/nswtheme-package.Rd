@@ -15,6 +15,8 @@ NSW Government brand.
 \item Run \code{\link[=set_defaults_nsw]{set_defaults_nsw()}} to update visual defaults.
 \item Create charts using ggplot2 as usual. Theme elements can be customised with \code{\link[ggplot2:theme]{ggplot2::theme()}}.
 \item Change colour schemes using \code{\link[=scale_colour_nsw]{scale_colour_nsw()}}, \code{\link[=scale_fill_nsw]{scale_fill_nsw()}}, and related scale functions.
+\item Preview plots at standard output dimensions using \code{\link[=preview_nsw]{preview_nsw()}}.
+\item Save plots using \code{\link[=ggsave_nsw]{ggsave_nsw()}}.
 }
 }
 
