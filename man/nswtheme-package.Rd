@@ -4,10 +4,30 @@
 \name{nswtheme-package}
 \alias{nswtheme}
 \alias{nswtheme-package}
-\title{Tools for the New South Wales Design System in R}
+\title{nswtheme}
 \description{
-This package was inspired by the data viz work of Cara Thompson
-(\url{https://github.com/cararthompson}).
+Tools for creating data visualisations and tables consistent with the
+NSW Government brand.
+}
+\section{How to use with ggplot2}{
+
+\itemize{
+\item Run \code{\link[=set_defaults_nsw]{set_defaults_nsw()}} to update visual defaults.
+\item Create charts using ggplot2 as usual. Theme elements can be customised with \code{\link[ggplot2:theme]{ggplot2::theme()}}.
+\item Change colour schemes using \code{\link[=scale_colour_nsw]{scale_colour_nsw()}}, \code{\link[=scale_fill_nsw]{scale_fill_nsw()}}, and related scale functions.
+\item Preview plots at standard output dimensions using \code{\link[=preview_nsw]{preview_nsw()}}.
+\item Save plots using \code{\link[=ggsave_nsw]{ggsave_nsw()}}.
+}
+}
+
+\section{Colour palette}{
+
+\if{html}{\figure{nswgov_palette.png}{options: width=700 alt="NSW Government palette"}}
+}
+
+\references{
+Masterbrand quick reference guide:
+\url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
 }
 \seealso{
 Useful links:
@@ -23,6 +43,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Zoe Baldwin \email{zoe.baldwin@health.nsw.gov.au} (\href{https://orcid.org/0000-0002-6010-9361}{ORCID})
   \item Carl Suster \email{carl.suster@sydney.edu.au} (\href{https://orcid.org/0000-0001-7021-9380}{ORCID})
 }
 
@@ -33,3 +54,4 @@ Other contributors:
 }
 
 }
+\keyword{internal}
